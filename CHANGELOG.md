@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.9 - 2026-12-03
+
+- **Panel nad poznámkou pri hromadnej úprave úloh bol v tme prázdny** (#59280): tlačidlá
+  (tučné, kurzíva, nadpisy, zoznamy…) boli tmavé štvorčeky bez ikon, vidno bolo len emoji.
+  Plošné pravidlo pre tlačidlá prepisovalo celé pozadie, a s ním aj obrázok ikony. Tlačidlá
+  panela sú teraz z neho vylúčené a v tme sa prefarbia filtrom ako ostatné ikony jadra.
+  Týka sa všetkých miest bez rich editora.
+
 ## 0.1.8 - 2026-11-23
 
 - **Kontextové menu nad úlohami (pravý klik) bolo v tme nečitateľné:** svetlý text na bielom

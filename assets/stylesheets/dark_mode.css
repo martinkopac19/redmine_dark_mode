@@ -239,7 +239,7 @@ html[data-dark="1"] select:focus {
 
 html[data-dark="1"] input[type="submit"],
 html[data-dark="1"] input[type="button"],
-html[data-dark="1"] button:not(.rte-btn),
+html[data-dark="1"] button:not(.rte-btn):not(.jstElements button),
 html[data-dark="1"] .buttons input {
   background: var(--dm-surface-3);
   color: var(--dm-text);
@@ -247,7 +247,7 @@ html[data-dark="1"] .buttons input {
 }
 
 html[data-dark="1"] input[type="submit"]:hover,
-html[data-dark="1"] button:not(.rte-btn):hover { background: #333944; }
+html[data-dark="1"] button:not(.rte-btn):not(.jstElements button):hover { background: #333944; }
 
 html[data-dark="1"] label,
 html[data-dark="1"] .tabular p label { color: var(--dm-text-muted); }
@@ -351,6 +351,13 @@ html[data-dark="1"] #sidebar a.selected svg.icon-svg { stroke: var(--dm-text) !i
    by zanikli. Zosvetlia sa filtrom; týka sa len ikon, nie príloh a avatarov. */
 html[data-dark="1"] .icon > img,
 html[data-dark="1"] img.icon { filter: invert(0.85) hue-rotate(180deg); }
+
+/* Panel nad obyčajným textovým poľom (hromadná úprava a iné miesta bez rich editora):
+   ikona je čierne SVG v background-image tlačidla. Plošné pravidlá pre <button> ju
+   nesmú prepísať (vylúčené vyššie); celé svetlé tlačidlo jadra sa stmaví filtrom.
+   Emoji tlačidlo (.rep-btn) nie — farebný glyf by filter prefarbil. */
+html[data-dark="1"] .jstElements button:not(.rep-btn) { filter: invert(0.85) hue-rotate(180deg); }
+html[data-dark="1"] .jstElements button.rep-btn { background-color: var(--dm-surface-2); border-color: var(--dm-border); }
 
 /* ------------------------------------------------------------------ *
  * Naše pluginy
@@ -629,7 +636,7 @@ html[data-dark="1"] #main-menu li a.selected:hover {
 /* Tlačidlá v obsahu (Upraviť, Sledovať, AI zhrnutie…). */
 html[data-dark="1"] #content input[type="submit"],
 html[data-dark="1"] #content input[type="button"],
-html[data-dark="1"] #content button,
+html[data-dark="1"] #content button:not(.jstElements button),
 html[data-dark="1"] #content .contextual a.icon {
   background-color: var(--dm-surface-2);
   color: var(--dm-text);
@@ -637,7 +644,7 @@ html[data-dark="1"] #content .contextual a.icon {
 }
 
 html[data-dark="1"] #content input[type="submit"]:hover,
-html[data-dark="1"] #content button:hover,
+html[data-dark="1"] #content button:not(.jstElements button):hover,
 html[data-dark="1"] #content .contextual a.icon:hover {
   background-color: var(--dm-surface-3);
 }
